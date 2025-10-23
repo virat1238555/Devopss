@@ -1,0 +1,655 @@
+Pwd-----present working directory
+Whoami----
+Who -r----
+Date ----- display the current date.
+Cal 2020  ----display the current year calendar.
+Ls---list of files and folders
+Echo---- print the text or at a time create a file.
+Cd---change one directory to another directory
+Touch----creates a empty files [for ex touch file1]
+         create multiple files [ for ex touch file{1..100}.txt]   
+mkdir---create a directory
+rm---remove the file or folder
+rm -rf <filename or foldername> ------ delete the files or folder forcefully 
+rmdir----remove the empty directory
+Cp----copy the files and folders  
+Mv----move the one folder to another folder
+  ----rename the file and folder
+Cat----display the content inside a file.
+Cat >filename ----> create a file and insert data at a time
+Cat >>filename-----adding extra lines in existing file
+cat -n <filename>
+
+Grep----global regular exression prattern
+
+Sed ----> stands for stream editor.
+          The SED command is generally used to perform tasks such as search and replace, text manipulation, and stream editing.
+
+sed 's/unix/linux/' <filename> -----> replace the word.
+
+sed 'nd' <filename> -----> delete particular line.
+sed '$d' <filename> -----> delete last line.
+sed '3,6d' <filename> ----> delete the multiple lines.
+sed '12,$d' <filename> ----> delete particular line to last line.
+
+
+
+Sort ------>The sort command is a command-line utility for sorting lines of text files. 
+            It supports sorting alphabetically, in reverse order, by number, by month, and can also remove duplicates.
+
+sort -u <file name> -----> remove duplicates
+sort -r <filename> ------> reverse order
+sort -c <filename> ------> check the order
+
+wc-------------> 
+wc -l <filename> ----- display the lines along with number.
+wc -c <filename> ----- display the number of character.
+wc -w <filename> ----- display the words along with numbers.
+
+uniq-----------> uniq is the tool that helps to detect the adjacent duplicate lines and also deletes the duplicate lines.
+uniq -d <filename>  -----> display only repeated lines.
+uniq -D <filename>  -----> display the all repeated lines.
+uniq -u <filename>  -----> display only unique line.
+
+
+Cut
+Which ----where you are in2Q
+head----display the first 10 lines
+tail----display the last 10 lines
+less----display the content page by page
+more----display the content page by page
+history ----display the executed commands
+
+-----------------------------------------------------------------------
+Test editor tools
+Vim filename
+:wq!
+W---save the data
+q---exit the file
+x---forcwfully save and exit
+
+
+Nano filename
+Ctrl+o----save
+Enter
+Ctrl+x---exit
+-------------------------------
+User management
+--------------------------------
+Useradd-----create user
+Passwd------create password for user and store the users information(tail /etc/passwd , getent passwd)
+Usermod-----modify the user details
+Userdel-----delete the user
+Shadow------store the user password information(tail /etc/shadow , getent shadow)
+
+Options for usermanagement
+---------------------------
+u-----change the userid
+l-----change the username
+d-----change the user directory
+s-----change the user shell
+c-----add extra information for user
+L-----lock the user
+U-----unlock the user
+Id <username>-------display the user details
+
+userdel <username> ----> delete the user but not delete the userfolder
+userdel -f <username>  ----> delete the user and along with folder also
+userdel -rf <username> ----> delete the user recursively
+passwd -l username ---> lock the user
+
+----------------------------------------------------
+Group management
+-----------------------------------------------------
+Groupadd-----create a group(tail /etc/group , getent group)
+Groupmod-----modify the groupid and groupname
+Gpasswd------add the user in group
+Group--------store the group information
+gshadow------store the group admin details
+Groupdel-----delete the group
+groups ------ it is used to display primary and secondary groupname
+
+Options for group management
+------------------------------
+g----change the groupid
+n----change the groupname
+a----add single user in group
+M----add multiple users in group
+A----make a group admin
+d ----> remove user fr  
+
+how to remove all group admins specific directory
+gpasswd -A "" <directory name>
+
+how to remove all group admins except papa
+gpasswd -A "papa" <directoryname>
+-------------------------------------------------------------
+Copy the files one server to another server
+SCP
+RSYNC
+Copy the files windows server to linux server
+Filezilla
+WinSCP
+------------------------------------------------------------------
+Compression of files and folders
+gzip
+bzip
+xzip
+Tar
+Compress
+-----------
+tar cvzf foldername.tar.gz
+tar cvjf  foldername.tar.bz2
+tar cvJf foldername.tar.xz
+
+Extract
+----------
+tar cvzf foldername.tar.gz
+tar xvjf  foldername.tar.bz2
+tar xvJf foldername.tar.xz
+Extract the folder and copy to another folder
+tar cvzf foldername.tar.gz - C /foldername
+tar tf foldername.tar.gz---------->Display the files in compressed folder
+------------------------------------------------------------------------------------
+LINK FILES
+--------------------------------------
+SOFT LINK
+---> softlink creates a files and folders
+---> if you delete the original file not access the data in softlink file
+---> inode values are different in original file and link files in softlink
+---> syntax of softlink 
+           ln -s <file1> <sfile1>
+
+HARD LINK---ln
+---> hardlink creates a only files
+---> if you delete the original file access the data in hardlink file
+---> inode values are same in original file and hard link file
+---> syntax of hardlink
+                ln <file1> <hfile1>
+
+how to display the inode values
+ls -li
+ls -il
+ls -i
+------------------------------------------------------------------------------
+FILE MANAGEMENT
+--------------------------
+
+
+levels of permissions
+-------------------------------
+USERS -------> denoted by "u"
+GROUPS ------> denoted by "G"
+OTHERS ------> denoted by "o"
+
+Assign permissions in two ways on files and folders
+-----------------------------------------------------
+1) symbolic model::::
+---------------------
++ -------> add the permissions
+- -------> remove the permissions
+= -------> equal permissions
+
+2) Absolute/Numerical/Numbering
+--------------------------------
+read -----> 4
+write ----> 2
+execute --> 1
+
+Chmod ------> used for provide the permissions ----> (chmod u+rwx <filename>)
+Chown ------> change the ownership of file and folder 
+Chgrp ------> change the groupname of file or folder
+--------------------------------------------------------------------------------------
+
+
+ACL'S
+
+for example mkdir /project1
+inside ,project1 folder contains some files
+file1,file2,file3,file4,file5
+
+ACl'S -------> stands for Access control list
+Setfacl -----> instead of giving permissions to all by using setfacl command we set different permissions to different users and different groups.
+        -----> we provide permission to a specific user/specific group.
+
+Setfacl  -m ----> adding acl's   (setfacl -m u:papa:rwx <foldername> ---- specific user) -----> only folders
+                                 (setfacl -m g:group1:rwx <foldername> ---- specific group) --> only folders
+
+Setfacl  -x ----> removing acl's (setfacl -x u:papa <foldername>) 
+                                 (setfacl -x g:group1 <foldername>)
+
+Setfacl  -Rm ----> adding acl's                           (setfacl -Rm u:papa:rwx <foldername>) ----> acl's apply on folder amd files
+Setfacl  -Rx ----> removing acl's                         (setfacl -Rx u:papa <foldername>)     ---->remove acl's on folder and files
+Setfacl  -b  ----> remove acl's on folder                 (setfacl -b <foldername>) 
+Setfacl -Rb  ----> remove acl's on folder and its files   (setfacl -Rb <foldrrname>)
+ 
+getfacl -----> used to it provides output of the process permissions for each user or group on the system
+-----------------------------------------------------------------------------------------------------------------
+Special permissions
+Stickybit ---t
+setuid-----g
+setgid----g
+-------------------------------------------------------------
+Sudo management
+Provide sudo access on users for full access and limited access
+Vim /etc/sudoers
+nano /etc/sudoers
+go to 100th line modify the file
+--------------------------------------------------------------------------
+
+
+Disk management
+---------------------------------------
+Df ---->display the disk filesystem
+Du ----> display the disk usage
+Free
+MBR ----> stands for master boot record
+16 PARTITIONS
+13 ----> primary partitions
+3  ----> extended partitions
+
+GPT----> stands for guided partition table
+128 PARTITIONS
+SOME COMMANDS IN DISK MANAGEMENT
+fdisk <diskname> ----> display all partition inside a specific disk.
+fdisk -l         ----> display the all  partitions.
+lsblk            ----> list of blocking devices
+fdisk <device name> ----> enter to disk
+Partprobe
+Mkfs ----> stands for make file system
+     ----> attach the file system in disk
+
+types of file systems in Linux
+------------------------------
+xfs,ext2,ext3,ext4
+
+Mount -----> add the folder in disk 
+Fstab ------> permanent mounting  (cat /etc/fstab)
+Mtab -------> temporary mounting  (cat /etc/mtab)
+
+
+Monitoring commands
+-------------------------
+Top ----->top is very imp tool in Linux
+          with the help of this command we can monitor the performance of each process
+htop ------> this is also same as top command.
+Vmstat -------> The vmstat command in Linux gives information about processes, memory, paging, block IO, disk and CPU scheduling.
+Netstat
+Iostat
+Ping
+Ss
+Traceout
+---------------------------------------------------------
+
+PACKAGE MANAGEMENT
+------------------- 
+
+install the software different tools
+RPM
+YUM
+DNF
+APT
+PIP
+
+
+YUM and DNF ----> both are install the softwares, used in amazon Linux and redhat.
+
+YUM -----> yum is a package management tool.
+    -----> used to install the software, remove a software, list out the softwares, install the deps automatically.
+
+
+cd /etc/yum.repos.d ----> display the repo list
+yum repolist all ------>  display all repolist 
+                          display repoid,reponame,repostatus.
+
+
+yum whatprovides java ----> display all java versions as well repo name
+yum whatprovides python ---> display all python versions as well repo name
+
+ 
+
+yum install java -y -----> install package
+yum remove java     -----> remove package
+
+check the versions
+---------------------
+java --version
+python --version
+
+
+there are so many groups which contains multiple packages each group contains different packages.
+
+how to display the groups ----> yum groups list
+
+yum groupinfo development tools ---->display complete package which are available inside development tools.
+
+-------------------------------------------------------------------------------------------------------
+how to  find out how many users log in and logout server
+lastlog
+users
+w
+awk -F: '{priint$1}' /etc/passwd
+cut -d: -f1 /etc/passwd
+faillog
+lastb
+-------------------------------------------------------------------------------------
+how do you check memory usage in Linux system
+free -m
+cat /proc/meminfo
+--------------------------------------------------------------------------------------
+wtmp
+wtmp is file in Linux
+it contains information about login,logout and running users.
+Linux is recording for all users activity information and its storing into wtmp file.
+
+wtmp file is located in -----> /var/log/wtmp
+check the details use -----> tail /var/log/wtmp
+
+
+UTMP
+----------
+utmp is a file in Linux
+it contains complete information about login users only.
+terminal number
+login info
+logout info
+machine boot time
+
+utmp file is located in -----> /var/run/utmp
+check the details use -----> tail /var/run/utmp
+
+
+BTMP
+-----
+btmp is a file in Linux.
+it displays complete information about failed login users
+
+btmp file is located in -----> /var/log/btmp
+check the details use -----> tail /var/log/btmp
+
+
+display the IPv6 addresses using ifconfig
+------------------------------------------
+ifconfig -a |grep inet6
+ip -6 addr show
+netstat -6
+
+
+
+How would you handle a situation where a user is unable to log in to a Linux server?
+check the password is expired or locked
+enter the username is correct or incorrect
+check the the authentication logs -------> /var/log/auth.log or /var/log/secure
+
+https://www.youtube.com/watch?v=ho4lP3Ivf8Y
+
+JCPU : The total run time of all system processes attached to the user's terminal.
+                      OR
+       The total CPU time used by all processes associated with the terminal.
+PCPU : Elapsed time for the user's current process.(The CPU time used by the currently running process)
+
+
+how to list directory inside a directory by using find command
+ls -d */
+find . -maxdepth 1 -type d
+
+
+explain the entries of /etc/fstab file?
+for example 
+cat /etc/fstab
+/dev/mapper/rhel-root  /  xfs  defaults 0 0
+/dev/mapper/rhel-root ---- Black device path or nfs path
+                    / ---- mount point
+                 xfs ---- file system
+             defaults ---- mount options 
+                    0 ----  Zero means excluded from backup. Non-zero dump program enabled device will be backup.      
+                    0 ---- FSCK check. If value  is zero excluded to check FSCK on-boot. Non-zero value 2 partitions will be checked by fsck.
+
+
+how to check a file is opened with it's process id?
+lsof
+stands for "list of open files"
+
+how to list all the files opened by particular PID? 
+lsof -p pid
+lsof -p 3456 | wc -l
+
+search text within multiple files?
+find ./ type -f -name "*.log" -exec grep 'error' {} \;  
+------------------------------------------------------------------------------------------------------
+how do  you find large files consumimg disk space?
+du command:
+The du command estimates the disk space usage of files and directories.
+du -h: Displays the disk usage in a human-readable format (e.g., KB, MB, GB).
+du -s: Summarizes the disk usage of each file or directory.
+du -a: Shows the disk usage of all files, including hidden files.
+Sorting the output:
+sort -rh: Sorts the output numerically in reverse order (largest first).
+head -n <number>: Displays the top <number> lines of the sorted output.
+Example command:
+du -hs * | sort -rh | head -n 20 : This command will show the 20 biggest files in the current directory, sorted by size.
+du -h --max-depth=1 | sort -hr | head -n 10 : This command will show the 10 biggest directories in the current directory, sorted by size.
+-----------------------------------------------
+significance of chown,chmod,chgrp
+chown (Change Owner):
+-------------------------
+Purpose: Changes the owner and/or group of a file or directory.
+Significance: Ensures that only authorized users can access and modify files, enhancing security and data integrity.
+
+chgrp (Change Group):
+--------------------
+Purpose: Changes the group ownership of a file or directory.
+Significance: Allows for fine-grained access control, enabling users within a specific group to collaborate on files while restricting access to others.
+
+chmod (Change Mode):
+---------------------
+Purpose:Modifies file permissions, controlling who can read, write, and execute a file or directory.
+Significance:
+Crucial for security, preventing unauthorized access or modification of sensitive data.
+----------------------------------------------------------------------------------------------
+
+
+difference between ping and telnet
+------------------------------------------
+Ping checks network connectivity by sending ICMP echo requests,
+while Telnet establishes a text-based, interactive connection to a remote host's command line, allowing for remote management and service testing
+
+
+how do you find top 10 memory consuming processes
+----------------------------------------------------
+ps -aux --sort -%mem | head -n 10 ----in memory (or) top -0 %MEM | head -n 10
+ps -aux --sort -%cpu | head -n 10 ----in cpu    (or) top -0 %CPU | head -n 10
+
+
+how do you which process is specific port in linux
+---------------------------------------------------
+1. Using lsof:
+Command: sudo lsof -i :<port_number>
+sudo: Requires root privileges to see all processes.
+lsof: The command to list open files.
+-i: Specifies that you want to filter for network connections.
+:<port_number>: The port number you want to check (e.g., :8080).
+Example: sudo lsof -i :8080 will list all processes using port 8080.
+
+2. Using netstat (deprecated, but still useful):
+Command: netstat -an | grep :<port_number>
+netstat: The command to display network connections.
+-an: Shows all network connections in numeric format.
+|: Pipes the output of netstat to grep.
+grep :<port_number>: Filters the output to show only lines containing the port number.
+Example: netstat -an | grep :8080 will list all processes using port 8080.
+
+3. Using ss (modern alternative to netstat):
+Command: ss -tulpn | grep :<port_number>
+ss: The command to display socket information.
+-t: Shows TCP sockets.
+-l: Shows listening sockets.
+-p: Shows process ID and name.
+-n: Shows addresses in numeric format.
+|: Pipes the output of ss to grep.
+grep :<port_number>: Filters the output to show only lines containing the port number.
+Example: ss -tulpn | grep :8080 will list all processes using port 8080.
+
+4. Using fuser (for killing processes on a port):
+Command:
+sudo fuser <port_number>/tcp
+sudo: Requires root privileges.
+fuser: The command to find and kill processes using a port.
+<port_number>/tcp: The port number and protocol (e.g., 8080/tcp).
+Example:
+sudo fuser 8080/tcp will list the process ID of any process using port 8080
+
+
+diffrence between grep and find command
+-----------------------------------------
+find
+------
+"find" is primarily used to locate files and directories within a file system based on specified criteria.
+It searches based on file attributes, such as:
+Name
+Type (file, directory, etc.)
+Size
+Modification time
+Permissions
+Ownership
+grep
+------
+"grep" is designed to search for specific patterns within the content of files or text streams.
+inode
+-------
+An inode is a file data structure that stores information about any Linux file except its name and data.
+
+
+
+sar
+----
+stands for system activity report
+sar collects and displays data on CPU usage, memory usage, disk I/O, network activity, and other system parameters.
+It can be used for both real-time monitoring and historical analysis of system performance.
+It's part of the sysstat package, which must be installed on your system.
+Specific Metrics:
+sar -u: CPU utilization.
+sar -r: Memory utilization.
+sar -b: Disk I/O statistics.
+sar -n DEV: Network device statistics.
+sar -q: Run queue and load average.
+sar -p: reports statistics for each block device and partition.
+difference between SIGTERM and SIGKILL.
+SIGTERM (15) is a gentle termination signal that allows the process to clean up.
+SIGKILL (9) is a forceful termination signal that immediately terminates the process.
+
+difference between df and du
+-----------------------------------
+ df to check overall disk space on mounted filesystems, and 
+ du to check the disk space usage of individual files or directories.
+
+FSCK
+-----
+The fsck (File System Consistency Check) command in Linux is used to check and repair the integrity of a file system. 
+It ensures that the file system is not corrupted and that all its structures are consistent.
+
+rsync
+-----------
+The rsync command in Linux is a powerful and flexible utility used for syncing files and directories between two locations. 
+It is commonly used for backup purposes, as it efficiently transfers only the changes made to files (incremental backup), making it faster than copying everything each time. 
+It also supports local and remote backups over SSH, making it a great choice for both local and remote backups.
+
+
+
+RUN LEVELS
+-------------------
+When a Linux system boots, the init process starts and determines the default runlevel to run the corresponding start scripts.
+Each runlevel represents a different system configuration and allows access to different combinations of processes
+
+
+Standard Runlevels
+
+The standard Linux kernel supports seven different runlevels:
+
+Runlevel 0: System halt (the system can be safely powered off with no activity).
+
+Runlevel 1: Single user mode.
+
+Runlevel 2: Multiple user mode with no NFS (network file system).
+
+Runlevel 3: Multiple user mode under the command line interface (CLI) without a graphical user interface (GUI).
+
+Runlevel 4: User-definable.
+
+Runlevel 5: Multiple user mode under GUI (standard for most Linux-based systems).
+
+Runlevel 6: Reboot (used to restart the system
+
+ Using systemctl Command
+List all enabled services using the systemctl command.
+-----------------------------------------------------
+systemctl list-unit-files --type=service | grep enabled
+
+Disable unnecessary services.
+------------------------------
+sudo systemctl disable service_name
+
+
+
+Troubleshooting Memory Issues in Linux
+---------------------------------------------
+
+Memory issues in Linux can significantly impact system performance. Here are steps to diagnose and resolve these issues.
+free -m
+This command provides a snapshot of memory usage, showing total, used, and free memory.
+
+Check Memory Usage: Use the free command to check memory usage. free -m Focus on the "used" section in the "buffers/cache" row
+
+Identify Memory-Intensive Processes: Use the top or ps commands to identify processes consuming excessive memory. top ps aux --sort=-%mem | head -n 10
+
+Common Culprits and Solutions
+
+Java Applications: Java applications like JBoss or Tomcat can consume significant memory. Check their configuration files for memory settings
+ /usr/local/jboss/bin/run.conf /usr/local/tomcat/bin/setenv.sh
+
+Apache or MySQL: These services can also be memory-intensive. Check their log files for errors or warnings
+
+
+Fixing High Memory Usage
+
+Restart Services: Restarting services can sometimes free up memory. sudo systemctl restart apache2 sudo systemctl restart mysql
+
+Adjust Swappiness: Adjust the swappiness value to control how aggressively the kernel swaps memory. sudo sysctl vm.swappiness=10
+
+Clear Cache: Clear cached memory to free up space. sudo sync; echo 3 > /proc/sys/vm/drop_caches
+
+
+
+find empty files in a directory
+find . -empty
+
+command to delete empty line in a file
+sed -i '/^$/d' <filename>
+
+exit status -----> echo $?
+
+---------------------------------------------------------------------------------------------------------------------------------------
+difference between mkfs and fsck
+--------------------------------
+mkfs	Make File System	Creates/Formats a file system	        New disks or partitions	
+fsck	File System Check	Checks and repairs a file system	Repair after crash or corruption	
+
+
+
+What is a zombie process and how do you remove it?
+Answer:
+A zombie process is one that has finished execution but still has an entry in the process table.
+It occurs when the parent process doesn’t read the child’s exit status.
+
+To remove:
+ps -el | grep Z
+sudo kill -9 <parent_PID>
+
+
+How to check logs in Linux
+Answer:
+tail -f /var/log/messages
+journalctl -xe
+
+Specific service logs:
+journalctl -u nginx
